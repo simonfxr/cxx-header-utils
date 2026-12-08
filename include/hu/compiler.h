@@ -49,6 +49,12 @@
 #    define HU_COMP_GCC 1
 #    undef HU_GCC_VERSION
 #    define HU_GCC_VERSION HU_GNUC_VERSION
+#elif defined(_MSC_VER)
+#    undef HU_COMP_MSVC_P
+#    define HU_COMP_MSVC_P 1
+#    define HU_COMP_MSVC 1
+#    undef HU_MSVC_VERSION
+#    define HU_MSVC_VERSION _MSC_VER
 #endif
 
 #ifdef __COMPCERT__
@@ -68,14 +74,6 @@
         HU_VERSION(__ibmxl_version__, __ibmxl_release__, __ibmxl_modification__)
 #endif
 
-#if defined(_MSC_VER) && !HU_COMP_INTEL_P
-#    undef HU_COMP_MSVC_P
-#    define HU_COMP_MSVC_P 1
-#    define HU_COMP_MSVC 1
-#    undef HU_MSVC_VERSION
-#    define HU_MSVC_VERSION _MSC_VER
-#endif
-
 /* define alias */
 #define HU_COMP_GNULIKE_P HU_COMP_GNUC_P
 
@@ -91,9 +89,7 @@
 #define HU_IBXML_PREREQ(x, y, z) HU_VERSION_PREREQ(x, y, z, HU_IBMXL_VERSION)
 #define HU_MSVC_PREREQ(x, y) ((x) *100L + (y) <= HU_MSVC_VERSION)
 
-#if HU_COMP_MSVC_P && !HU_COMP_INTEL_P
-/* FIXME: clang-cl is not 100% "bug-compatible" with the MS preprocessor, we
- * detect it as MS compatible preprocessor for the time beeing */
+#if HU_COMP_MSVC_P
 #    ifdef _MSVC_TRADITIONAL
 #        define HU_PP_CONFORMANT_P (!_MSVC_TRADITIONAL)
 #    else

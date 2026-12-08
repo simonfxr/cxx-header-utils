@@ -11,7 +11,8 @@
 #define HU_ARCH_WASM_P 0
 #define HU_ARCH_X86_P 0
 
-#if defined(__aarch64__) || defined(_M_ARM64)
+#if defined(__aarch64__) || defined(_M_ARM64) || defined(_M_ARM64EC) ||       \
+  defined(__arm64ec__)
 #    undef HU_ARCH_ARM_P
 #    define HU_ARCH_ARM_P 1
 #    ifndef HU_INTERNAL_BITS
@@ -102,8 +103,10 @@
 #    endif
 #endif
 
-#if defined(__x86_64__) || defined(__amd64__) || defined(_M_AMD64) ||          \
-  defined(_M_X64)
+/* ARM64EC defines x64 compatibility macros, but runs ARM instructions. */
+#if !defined(_M_ARM64EC) && !defined(__arm64ec__) &&                          \
+  (defined(__x86_64__) || defined(__amd64__) || defined(_M_AMD64) ||           \
+   defined(_M_X64))
 #    undef HU_ARCH_X86_P
 #    define HU_ARCH_X86_P 1
 #    define HU_INTERNAL_BITS 64
@@ -122,10 +125,11 @@
 #    define HU_ARCH_X86 1
 #endif
 
+/* Unlisted targets can derive their properties from bits.h and endian.h. */
 #if (HU_ARCH_ARM_P + HU_ARCH_AVR_P + HU_ARCH_EMSCRIPTEN_P + HU_ARCH_MIPS_P +   \
      HU_ARCH_MSP430_P + HU_ARCH_PPC_P + HU_ARCH_RISCV_P + HU_ARCH_WASM_P +     \
-     HU_ARCH_X86_P) != 1
-#    error "BUG: HU_ARCH_*_P not properly defined"
+     HU_ARCH_X86_P) > 1
+#    error "BUG: conflicting HU_ARCH_*_P definitions"
 #endif
 
 #endif

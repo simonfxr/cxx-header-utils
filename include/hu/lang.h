@@ -40,7 +40,10 @@
 #    define HU_ASM_P 0
 #endif
 
-#if !HU_ASM_P && (defined(__STDC__) || defined(__STDC_VERSION__))
+/* Default MSVC C mode does not define either standard C macro. */
+#if !HU_ASM_P &&                                                             \
+  (defined(__STDC__) || defined(__STDC_VERSION__) ||                           \
+   (defined(_MSC_VER) && !defined(__cplusplus)))
 
 #    ifndef __cplusplus
 #        define HU_BEGIN_EXTERN_C
@@ -105,7 +108,7 @@
 #        define HU_C_18 1
 #    endif
 
-#endif /* defined(__STDC__) || defined(__STDC_VERSION__)  */
+#endif /* C language support */
 
 #if !HU_ASM_P && defined(__cplusplus)
 
