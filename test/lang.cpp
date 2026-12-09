@@ -9,6 +9,10 @@
 #    error "The default MSVC C mode fallback must not apply to C++"
 #endif
 
+#if defined(_MSVC_LANG) && _MSVC_LANG >= 201703L && !HU_CXX_17_P
+#    error "MSVC reports the language standard in _MSVC_LANG"
+#endif
+
 int
 main()
 {

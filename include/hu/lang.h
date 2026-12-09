@@ -145,9 +145,17 @@
 #        define HU_CXX_RTTI 1
 #    endif
 
+/* MSVC leaves __cplusplus at 199711L unless it is given /Zc:__cplusplus and
+ * reports the standard in use in _MSVC_LANG. */
+#    if defined(_MSVC_LANG) && _MSVC_LANG > __cplusplus
+#        define HU_CXX_VERSION _MSVC_LANG
+#    else
+#        define HU_CXX_VERSION __cplusplus
+#    endif
+
 #    undef HU_CXX_PREREQ
 #    define HU_CXX_PREREQ(x)                                                   \
-        (__cplusplus >= ((x) + ((x) < 80L) * 100L + 1900L) * 100L)
+        (HU_CXX_VERSION >= ((x) + ((x) < 80L) * 100L + 1900L) * 100L)
 
 #    if defined(__cpp_rtti) || defined(__cpp_exceptions) ||                    \
       defined(__cpp_attributes) || defined(__cpp_constexpr) ||                 \
