@@ -28,6 +28,15 @@
 #    undef HU_GNUC_VERSION
 #    define HU_GNUC_VERSION                                                    \
         HU_VERSION(__GNUC__, __GNUC_MINOR__, __GNUC_PATCHLEVEL__)
+#elif defined(__clang__)
+/* clang in MSVC mode (clang-cl, *-windows-msvc targets) does not define
+ * __GNUC__ but understands the GNU dialect all the same. Report the gcc
+ * version clang claims to be everywhere else. */
+#    undef HU_COMP_GNUC_P
+#    define HU_COMP_GNUC_P 1
+#    define HU_COMP_GNUC 1
+#    undef HU_GNUC_VERSION
+#    define HU_GNUC_VERSION HU_VERSION(4, 2, 1)
 #endif
 
 #ifdef __clang__
